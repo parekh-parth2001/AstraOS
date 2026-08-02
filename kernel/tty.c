@@ -58,18 +58,34 @@ void terminal_putentryat(unsigned char c, uint8_t color, size_t x, size_t y) {
 // 	}
 // }
 
-void terminal_putchar(char c) {
-	unsigned char uc = c;
+void terminal_putchar(char c)
+{
+    if (c == '\n') {
+        terminal_column = 0;
+        terminal_row++;
 
-	terminal_putentryat(uc, terminal_color, terminal_column, terminal_row);
+        if (terminal_row == VGA_HEIGHT) {
+            terminal_row = 0;   // replace this with scrolling later.
+        }
 
-	if (++terminal_column == VGA_WIDTH) {
-		terminal_column = 0;
+        return;
+    }
 
-		if (++terminal_row == VGA_HEIGHT) {
-			terminal_row = 0;
-		}
-	}
+    terminal_putentryat((unsigned char)c,
+                        terminal_color,
+                        terminal_column,
+                        terminal_row);
+
+    terminal_column++;
+
+    if (terminal_column == VGA_WIDTH) {
+        terminal_column = 0;
+        terminal_row++;
+
+        if (terminal_row == VGA_HEIGHT) {
+            terminal_row = 0;
+        }
+    }
 }
 
 void terminal_write(const char* data, size_t size) {

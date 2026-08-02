@@ -1,3 +1,18 @@
+# Build output
+*.o
+*.d
+*.a
 *.iso
-isodir
-sysroot
+
+# Kernel binary
+myos.kernel
+
+# Sysroot
+sysroot/
+
+# Generated CRT files
+crtbegin.o
+crtend.o
+
+# OS generated files
+.DS_Store

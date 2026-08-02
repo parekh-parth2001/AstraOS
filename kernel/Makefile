@@ -1,5 +1,5 @@
 DEFAULT_HOST!=../default-host.sh
-HOST?=DEFAULT_HOST
+HOST ?= $(DEFAULT_HOST)
 HOSTARCH!=../target-triplet-to-arch.sh $(HOST)
 
 CFLAGS?=-O2 -g
@@ -27,26 +27,26 @@ CPPFLAGS:=$(CPPFLAGS) $(KERNEL_ARCH_CPPFLAGS)
 LDFLAGS:=$(LDFLAGS) $(KERNEL_ARCH_LDFLAGS)
 LIBS:=$(LIBS) $(KERNEL_ARCH_LIBS)
 
-KERNEL_OBJS=\
-$(KERNEL_ARCH_OBJS) \
-kernel.o \
-tty.o \
+KERNEL_OBJS :=\
+	$(KERNEL_ARCH_OBJS) \
+	kernel.o \
+	tty.o 
 
-OBJS=\
-$(ARCHDIR)/crti.o \
-$(ARCHDIR)/crtbegin.o \
-$(KERNEL_OBJS) \
-$(ARCHDIR)/crtend.o \
-$(ARCHDIR)/crtn.o \
+OBJS :=\
+	$(ARCHDIR)/crti.o \
+	$(ARCHDIR)/crtbegin.o \
+	$(KERNEL_OBJS) \
+	$(ARCHDIR)/crtend.o \
+	$(ARCHDIR)/crtn.o
 
-LINK_LIST=\
-$(LDFLAGS) \
-$(ARCHDIR)/crti.o \
-$(ARCHDIR)/crtbegin.o \
-$(KERNEL_OBJS) \
-$(LIBS) \
-$(ARCHDIR)/crtend.o \
-$(ARCHDIR)/crtn.o \
+LINK_LIST :=\
+	$(LDFLAGS) \
+	$(ARCHDIR)/crti.o \
+	$(ARCHDIR)/crtbegin.o \
+	$(KERNEL_OBJS) \
+	$(LIBS) \
+	$(ARCHDIR)/crtend.o \
+	$(ARCHDIR)/crtn.o 	
 
 .PHONY: all clean install install-headers install-kernel
 .SUFFIXES: .o .c .S
