@@ -23,8 +23,16 @@ void kernel_main(void)
 
     printf("IDT initialized!\n");
 
-    cli();
-    printf("Interrupts disabled\n");
+    // cli();
+    // printf("Interrupts disabled\n");
+
+    printf("Testing divide by zero...\n");
+
+    volatile int x = 1;
+    volatile int y = 0;
+    volatile int z = x / y;
+
+    (void)z;
 
     // sti();
     // printf("Interrupts enabled\n");

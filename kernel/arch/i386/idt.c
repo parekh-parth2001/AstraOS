@@ -3,6 +3,10 @@
 
 extern void idt_flush(uint32_t);
 
+extern void isr0(void);
+extern void isr13(void);
+extern void isr14(void);
+
 // idt with entries
 static struct idt_entry idt[256];
 
@@ -34,4 +38,10 @@ void idt_init(void)
     {
         idt_set_gate(i, 0, 0, 0);
     }
+
+    idt_set_gate(0,  (uint32_t)isr0,  0x08, 0x8E);
+    idt_set_gate(13, (uint32_t)isr13, 0x08, 0x8E);
+    idt_set_gate(14, (uint32_t)isr14, 0x08, 0x8E);
+    
+    idt_flush((uint32_t)&idtp);
 }
