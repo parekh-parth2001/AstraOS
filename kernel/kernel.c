@@ -2,6 +2,8 @@
 
 #include <kernel/tty.h>
 #include <kernel/gdt.h>
+#include <kernel/ports.h>
+#include <kernel/idt.h>
 
 void kernel_main(void)
 {
@@ -15,7 +17,20 @@ void kernel_main(void)
 
     printf("Hello,World!\n");
 
+    printf("Initializing IDT...\n");
+    
+    idt_init();
+
+    printf("IDT initialized!\n");
+
+    cli();
+    printf("Interrupts disabled\n");
+
+    // sti();
+    // printf("Interrupts enabled\n");
+
     while (1)
     {
+        __asm__ volatile ("nop");
     }
 }
