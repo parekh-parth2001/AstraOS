@@ -30,7 +30,7 @@ LIBS:=$(LIBS) $(KERNEL_ARCH_LIBS)
 KERNEL_OBJS :=\
 	$(KERNEL_ARCH_OBJS) \
 	kernel.o \
-	tty.o 
+	tty.o
 
 OBJS :=\
 	$(ARCHDIR)/crti.o \
