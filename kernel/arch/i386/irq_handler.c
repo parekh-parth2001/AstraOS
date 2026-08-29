@@ -3,6 +3,7 @@
 #include <kernel/pic.h>
 #include <kernel/ports.h>
 #include <kernel/keyboard.h>
+#include <kernel/tty.h>
 
 static uint32_t timer_ticks = 0;
 
@@ -19,15 +20,12 @@ void irq_handler(struct irq_registers *regs)
     {
         case 0:
             timer_ticks++;
-
-            if (timer_ticks % 100 == 0)
-                // printf("1 second passed\n");
-
             break;
 
         case 1:
+            // terminal_putchar('K');
             keyboard_handler();
-        break;
+            break;
 
         default:
             printf("Unknown IRQ: %u\n", regs->irq);

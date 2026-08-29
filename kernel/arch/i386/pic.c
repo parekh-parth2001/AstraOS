@@ -33,6 +33,11 @@ void pic_remap(void)
     /* Set 8086 mode */
     outb(PIC1_DATA, ICW4_8086);
     outb(PIC2_DATA, ICW4_8086);
+
+
+    /* Mask all IRQs initially */
+    // outb(PIC1_DATA, 0xFF);
+    // outb(PIC2_DATA, 0xFF);
 }
 
 void pic_send_eoi(uint8_t irq)

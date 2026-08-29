@@ -6,49 +6,51 @@
 #include <kernel/idt.h>
 #include <kernel/pic.h>
 #include <kernel/pit.h>
+#include <kernel/keyboard.h>
 
 void kernel_main(void)
 {
     terminal_initialize();
 
-    printf("Initializing GDT...\n");
+    // printf("Initializing GDT...\n");
 
     gdt_init();
 
-    printf("GDT initialized!\n");
+    // printf("GDT initialized!\n");
 
-    printf("Hello, World!\n");
+    // printf("Hello, World!\n");
 
-    printf("Initializing IDT...\n");
+    // printf("Initializing IDT...\n");
 
     idt_init();
 
-    printf("IDT initialized!\n");
+    // printf("IDT initialized!\n");
 
     cli();
-    printf("Interrupts disabled\n");
+    // printf("Interrupts disabled\n");
 
-    printf("Remapping PIC...\n");
+    // printf("Remapping PIC...\n");
 
     pic_remap();
 
-    printf("PIC remapped!\n");
+    // printf("PIC remapped!\n");
 
     pic_clear_mask(0);   // Timer
     pic_clear_mask(1);   // Keyboard
 
-    printf("Initializing PIT...\n");
+    // printf("Initializing PIT...\n");
 
     pit_init(100);
 
-    printf("Enabling interrupts...\n");
+    // printf("Enabling interrupts...\n");
 
     sti();
 
-    printf("Interrupts enabled\n");
+    // printf("Interrupts enabled\n");
 
     while (1)
     {
-        __asm__ volatile ("hlt");
+        char c = keyboard_getchar();
+        terminal_putchar(c);
     }
 }
